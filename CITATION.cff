@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use BAE in your research, please cite it."
+title: "BAE: Machine Translation Evaluation Beyond Semantic Adequacy"
+authors:
+  - family-names: Kwok
+    given-names: Ching Wing
+  - family-names: Lu
+    given-names: Yichen
+  - family-names: Wang
+    given-names: Yuxuan
+  - family-names: Zhang
+    given-names: Beining
+  - family-names: Dai
+    given-names: Wei
+  - family-names: Liu
+    given-names: Jiaen
+  - family-names: Li
+    given-names: Bo
+  - family-names: Huang
+    given-names: Yixu
+  - family-names: Zhao
+    given-names: Bingxi
+  - family-names: Min
+    given-names: Jie
+  - family-names: Fang
+    given-names: Shucheng
+  - family-names: Chen
+    given-names: Chen
+date-released: 2026-12-10
+url: "https://github.com/SeleiXi/BAE"
+repository-code: "https://github.com/SeleiXi/BAE"
+license: MIT

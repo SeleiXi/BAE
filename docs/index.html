@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAE project page</title>
+<meta name="claude:search" content="Project page for BAE, a research paper on reference-free machine translation evaluation beyond semantic adequacy. It opens with an animated demo of the model writing a rubric rationale and grading five Chinese translations, then the overview figure with the abstract, the rubric, the BAE-Bench benchmark, result tables and figures, examples, usage and citation. Styled like a red-ink graded translation exercise, in the manner of an academic paper project page.">
+<meta name="description" content="BAE: a reference-free, interpretable evaluator for machine translation that scores translations 1-5 with a rubric-grounded rationale beyond semantic adequacy.">
+<meta property="og:title" content="BAE: Machine Translation Evaluation Beyond Semantic Adequacy">
+<meta property="og:description" content="A reference-free, interpretable MT evaluator that grades translations from semantic adequacy to style, register and tone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  academic project page: centred header, quiet and exact, one red-ink accent
+   IDEA   a translation exercise graded in red ink: source, candidates, a teacher's stamp
+   PICTURE the live demo: BAE reads a candidate, writes a rationale line per rubric dimension, then stamps its grade
+   COLOUR white paper, near-black ink, vermilion grading ink, pale vermilion bands
+   TYPE   Newsreader (titles, English source) + Inter (interface) + Noto Serif SC (Chinese)
+   LAYOUT centred title block, demo full width under it; sections alternate white and tint; stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181d,#eceae6);--mute:light-dark(#5b5f68,#a3a29d);--red:light-dark(#c8321f,#ff6b52);--tint:light-dark(#fdeee9,#241816);--rule:light-dark(#e4e1dc,#2e2f33);--card:light-dark(#ffffff,#1a1b1f);--code:light-dark(#f6f4f1,#18191c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}
+.tint{background:var(--tint)}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch;margin:0 auto}
+h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:16px}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:500}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:Newsreader,serif;font-size:21px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+header{text-align:center}
+.authors{margin:20px auto 6px;font-size:17px;max-width:880px}
+.authors span{white-space:nowrap;margin:0 8px}
+sup{color:var(--red);font-weight:600}
+.affil{color:var(--mute);font-size:14px;max-width:880px;margin:0 auto}
+.affil span{white-space:nowrap;margin:0 7px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.off{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.demo{margin-top:34px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 22px 48px -34px rgba(0,0,0,.45);overflow:hidden}
+.demo-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--rule)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tabs span{font-size:13px;color:var(--mute);margin-right:4px}
+.tabs button,.ctrl{font:600 14px Inter,sans-serif;min-height:38px;min-width:38px;padding:0 12px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule);margin:0;padding:0;list-style:none}
+.steps button{all:unset;box-sizing:border-box;width:100%;padding:10px 14px;font-size:13.5px;color:var(--mute);border-right:1px solid var(--rule);display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;position:relative}
+.steps li:last-child button{border-right:0}
+.steps button:hover{color:var(--ink);background:color-mix(in srgb,var(--tint) 55%,transparent)}
+.steps button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.steps i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.steps button.on{color:var(--ink);font-weight:600;background:var(--tint)}
+.steps button.on i{background:var(--red);border-color:var(--red);color:#fff}
+.steps button.done{color:var(--ink)}
+.steps button.done i{border-color:var(--red);color:var(--red)}
+.steps button.on::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:var(--prog,0%);transition:width .2s linear}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1.1fr)}
+.col{padding:18px 20px}
+.col.in{border-right:1px solid var(--rule)}
+.col.out{border-left:1px solid var(--rule);min-height:460px}
+.lab{font-size:13px;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.card{position:relative;border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;margin-bottom:14px;transition:border-color .25s,box-shadow .25s;overflow:hidden}
+.card.on{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 14%,transparent)}
+.card .scan{position:absolute;left:0;right:0;height:30px;top:-36px;background:linear-gradient(transparent,color-mix(in srgb,var(--red) 20%,transparent),transparent);pointer-events:none}
+.card.on .scan{animation:scan .75s linear infinite}
+@keyframes scan{from{top:-36px}to{top:100%}}
+.srcq{font-family:Newsreader,Georgia,serif;font-size:17px;line-height:1.45;margin:0}
+.cand{font-size:16.5px;line-height:1.75;margin:0}
+.rubsum{font-size:13.5px;display:flex;align-items:center;gap:8px}
+.rubsum .ok{color:var(--red);font-weight:700;opacity:0;transition:opacity .2s}
+.rub.read .rubsum .ok{opacity:1}
+.rubl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.rub.open .rubl{grid-template-rows:1fr;margin-top:8px}
+.rubl>div{overflow:hidden}
+.rubl li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:4px 6px;border-radius:5px;font-size:13px;line-height:1.4;transition:background .15s}
+.rubl li b{color:var(--red)}
+.rubl li small{display:block;color:var(--mute);font-size:12px}
+.rubl li.cur{background:color-mix(in srgb,var(--red) 12%,transparent)}
+.rubl hr{border:0;border-top:1px dashed var(--rule);margin:3px 0}
+.bot{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--red) 9%,var(--card)) 0,var(--card) 70%)}
+.bot svg{width:170px;height:auto;overflow:visible}
+.botname{margin-top:2px;font:700 13px Inter,sans-serif;letter-spacing:.05em;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.bot .say{margin-top:8px;font-size:13.5px;text-align:center;min-height:40px;color:var(--ink);font-weight:600;max-width:190px}
+.float{animation:bob 2.6s ease-in-out infinite}
+.shadow{transform-box:fill-box;transform-origin:center;animation:shad 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes shad{50%{transform:scaleX(.85);opacity:.6}}
+.eyes{transition:transform .3s ease,opacity .2s}
+.bot.p0 .eyes{transform:translate(-7px,-4px)}
+.bot.p1 .eyes{transform:translate(-8px,0)}
+.bot.p2 .eyes{transform:translate(-7px,5px)}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.8s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.happy{opacity:0;transition:opacity .2s}
+.bot.p3 .eyes{opacity:0}
+.bot.p3 .happy{opacity:1}
+.armR{transform-box:view-box;transform-origin:142px 128px;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.bot.p0 .armR,.bot.p1 .armR,.bot.p2 .armR{transform:rotate(-58deg)}
+.bot.p3 .armR{transform:rotate(-150deg)}
+.mag{transition:opacity .2s}
+.bot.p3 .mag{opacity:0}
+.pen{opacity:0;transition:opacity .2s}
+.bot.p3 .pen{opacity:1}
+.bot.p0 .mag,.bot.p1 .mag,.bot.p2 .mag{animation:wig .7s ease-in-out infinite alternate}
+@keyframes wig{to{transform:translate(-3px,3px)}}
+.bulb{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.led{fill:#4a505a;transition:fill .2s}
+.led.on{fill:#ff7a5c}
+.screen-t{font:700 13px Inter,sans-serif;fill:#ff8a6e;letter-spacing:.04em}
+.wait{color:var(--mute);font-size:14px;display:grid;gap:9px;padding-top:6px}
+.wait[hidden],#d-res[hidden]{display:none}
+.wait i{display:block;height:10px;border-radius:5px;background:var(--rule)}
+.wait i:nth-child(odd){width:86%}.wait i:nth-child(even){width:68%}
+.verdict{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.stamp{width:62px;height:62px;flex:none;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font:600 30px Newsreader,serif;transform:rotate(-9deg) scale(1.7);opacity:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .15s}
+.stamp.on{transform:rotate(-9deg) scale(1);opacity:1}
+.verdict p{margin:0;font-size:15px}
+.rat{list-style:none;margin:0;padding:0}
+.rat li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.5;padding:4px 0;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;transition-delay:calc(var(--i)*70ms)}
+.out.show .rat li{opacity:1;transform:none}
+.rat b{color:var(--red);font-size:13px;padding-top:1px}
+.caption{font-size:13.5px;color:var(--mute);text-align:center;margin:12px auto 0;max-width:80ch}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr) 180px}.col.out{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);min-height:0}.bot svg{width:140px}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.col.in{border-right:0}.bot{flex-direction:row;gap:12px;justify-content:flex-start;padding:10px 16px}.bot svg{width:90px}.bot .say{text-align:left;margin:4px 0 0}.bot{align-items:center}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2) button{border-right:0}.steps li:nth-child(-n+2) button{border-bottom:1px solid var(--rule)}}
+@media(prefers-reduced-motion:reduce){.card.on .scan,.eye,.float,.shadow,.bulb,.mag{animation:none!important}.rat li,.stamp,.armR,.eyes,.rubl{transition:none}}
+.overview figure{margin:0 0 26px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:6px;background:#fff}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+.abs{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.tldr{border-top:2px solid var(--ink);padding-top:10px}
+.tldr div{margin-bottom:16px}
+.tldr strong{display:block;font:600 40px/1 Newsreader,serif;color:var(--red);font-variant-numeric:tabular-nums}
+.tldr span{font-size:14px;color:var(--mute)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 22px;margin:4px 0 8px}
+.dim{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
+.dim b{color:var(--red);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.txt,th.txt{text-align:left;white-space:normal}
+tr.ours td{font-weight:700}
+tr.ours td:first-child{color:var(--red)}
+td.best{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
+tr.grp td{color:var(--mute);font-size:13px;font-weight:600;padding-top:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin:6px 0 22px}
+.nums div{border-top:2px solid var(--ink);padding-top:8px}
+.nums strong{display:block;font:600 34px/1.1 Newsreader,serif}
+.nums span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 20px}
+.sheet-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{font:600 13.5px Inter,sans-serif;border:0;background:none;color:var(--mute);min-height:34px;padding:0 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pick button{font:500 13.5px Inter,sans-serif;min-height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.sheet .srcq{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.cands{list-style:none;margin:0;padding:0}
+.cands li{display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.cands li:last-child{border-bottom:0}
+.let{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.mini{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:grid;place-items:center;font:600 20px Newsreader,serif;transform:rotate(-9deg);justify-self:end}
+.mini.hide{border-style:dashed;opacity:.45}
+.figs{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:10px}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{margin:8px 0 0;padding-left:0;list-style:none}
+details li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:15px;padding:3px 0}
+details li b{color:var(--red);font-size:13px}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:6px;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;overflow-x:auto}
+code{overflow-wrap:anywhere}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;gap:10px}
+.copy{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:860px){.abs,.two,.figs{grid-template-columns:minmax(0,1fr)}.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:600px){nav a.sec{display:none}.tldr{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.cands li{grid-template-columns:26px minmax(0,1fr) 38px;gap:8px}.mini{width:34px;height:34px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>BAE</b>
+  <a class="sec" href="#overview">Overview</a>
+  <a class="sec" href="#rubric">Rubric</a>
+  <a class="sec" href="#bench">BAE-Bench</a>
+  <a class="sec" href="#results">Results</a>
+  <a class="sec" href="#examples">Examples</a>
+  <a href="#citation">Citation</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <h1>BAE: Machine Translation Evaluation Beyond Semantic Adequacy</h1>
+  <div class="authors" id="authors"></div>
+  <div class="affil" id="affil"></div>
+  <div class="affil" style="margin-top:6px">* Equal contribution &nbsp; † Corresponding authors</div>
+  <div class="affil" style="margin-top:4px">Correspondence: <a href="mailto:guozhengying24@m.fudan.edu.cn">guozhengying24@m.fudan.edu.cn</a></div>
+  <div class="btns">
+    <span class="btn off" title="The arXiv link will be added after announcement"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5"/></svg>Paper (arXiv soon)</span>
+    <a class="btn" href="https://github.com/SeleiXi/BAE"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</a>
+    <a class="btn" href="https://huggingface.co/seleixi/BAE"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>Models</a>
+    <a class="btn" href="https://huggingface.co/datasets/seleixi/BAE-Bench"><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 3.6 3 5.5v13C3 20.4 7 22 12 22s9-1.6 9-3.5v-13C21 3.6 17 2 12 2zm0 2c4.2 0 7 1.2 7 1.5S16.2 7 12 7 5 5.8 5 5.5 7.8 4 12 4z"/></svg>BAE-Bench</a>
+  </div>
+
+  <div class="demo" id="demo" aria-label="BAE demo">
+    <div class="demo-bar">
+      <div class="tabs" id="tabs"><span>Candidate, by human grade</span></div>
+    </div>
+    <ol class="steps" id="steps">
+      <li><button data-p="0"><i>1</i>Read BAE-Rubric</button></li>
+      <li><button data-p="1"><i>2</i>Read the source</button></li>
+      <li><button data-p="2"><i>3</i>Read the translation</button></li>
+      <li><button data-p="3"><i>4</i>Score + rationale</button></li>
+    </ol>
+    <div class="stage">
+      <div class="col in">
+        <div class="lab"><span>BAE-Rubric</span><span>in the system prompt</span></div>
+        <div class="card rub" id="c-rub"><div class="scan"></div>
+          <div class="rubsum"><span>7 dimensions: 3 core (S) + 4 beyond correctness (SA)</span><span class="ok">✓ read</span></div>
+          <div class="rubl"><div><ul id="d-rub" style="list-style:none;margin:0;padding:0"></ul></div></div>
+        </div>
+        <div class="lab"><span>Source (English)</span></div>
+        <div class="card" id="c-src"><div class="scan"></div><p class="srcq" id="d-src"></p></div>
+        <div class="lab"><span>Candidate translation (Chinese)</span><span>no reference</span></div>
+        <div class="card" id="c-cand"><div class="scan"></div><p class="cand zh" lang="zh" id="d-cand"></p></div>
+      </div>
+      <div class="bot" id="bot">
+        <svg viewBox="0 0 180 214" aria-hidden="true">
+          <defs>
+            <linearGradient id="gShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd7d0"/></linearGradient>
+            <linearGradient id="gVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a303b"/><stop offset="1" stop-color="#14171d"/></linearGradient>
+            <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse class="shadow" cx="90" cy="206" rx="42" ry="5.5" fill="#000" opacity=".14"/>
+          <g class="float">
+            <line x1="90" y1="16" x2="90" y2="32" stroke="#a9a39b" stroke-width="3" stroke-linecap="round"/>
+            <circle class="bulb" cx="90" cy="13" r="6.5" fill="#ff7a5c" filter="url(#fGlow)"/>
+            <rect x="25" y="56" width="14" height="30" rx="7" fill="url(#gShell)" stroke="#c4beb6" stroke-width="1.5"/>
+            <rect x="141" y="56" width="14" height="30" rx="7" fill="url(#gShell)" stroke="#c4beb6" stroke-width="1.5"/>
+            <circle cx="32" cy="71" r="3" fill="#ff7a5c"/><circle cx="148" cy="71" r="3" fill="#ff7a5c"/>
+            <rect x="36" y="30" width="108" height="84" rx="32" fill="url(#gShell)" stroke="#c4beb6" stroke-width="1.5"/>
+            <path d="M54 39 Q90 31 126 39" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
+            <rect x="47" y="47" width="86" height="54" rx="22" fill="url(#gVisor)"/>
+            <g class="eyes" filter="url(#fGlow)">
+              <rect class="eye" x="66" y="61" width="13" height="20" rx="6.5" fill="#ff7a5c"/>
+              <rect class="eye" x="101" y="61" width="13" height="20" rx="6.5" fill="#ff7a5c"/>
+            </g>
+            <g class="happy" filter="url(#fGlow)" stroke="#ff7a5c" stroke-width="4.5" stroke-linecap="round" fill="none">
+              <path d="M64 76 Q72.5 63 81 76"/><path d="M99 76 Q107.5 63 116 76"/>
+            </g>
+            <path d="M83 90 Q90 94 97 90" stroke="#ff7a5c" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".75"/>
+            <circle cx="58" cy="91" r="4" fill="#ff7a5c" opacity=".25"/><circle cx="122" cy="91" r="4" fill="#ff7a5c" opacity=".25"/>
+            <rect x="80" y="112" width="20" height="9" rx="3" fill="#bdb6ad"/>
+            <rect x="30" y="124" width="16" height="42" rx="8" fill="url(#gShell)" stroke="#c4beb6" stroke-width="1.5"/><circle cx="38" cy="168" r="7" fill="#bdb6ad"/>
+            <rect x="46" y="118" width="88" height="66" rx="24" fill="url(#gShell)" stroke="#c4beb6" stroke-width="1.5"/>
+            <rect x="62" y="128" width="56" height="30" rx="9" fill="url(#gVisor)"/>
+            <text class="screen-t" id="screen" x="90" y="148" text-anchor="middle">BAE</text>
+            <circle class="led" cx="78" cy="170" r="3.2"/><circle class="led" cx="86.7" cy="170" r="3.2"/><circle class="led" cx="95.3" cy="170" r="3.2"/><circle class="led" cx="104" cy="170" r="3.2"/>
+            <g class="armR">
+              <rect x="134" y="124" width="16" height="42" rx="8" fill="url(#gShell)" stroke="#c4beb6" stroke-width="1.5"/>
+              <circle cx="142" cy="168" r="7" fill="#bdb6ad"/>
+              <g class="mag"><line x1="142" y1="172" x2="142" y2="184" stroke="#6b6f77" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="142" cy="198" r="14" fill="#bfe3ff" fill-opacity=".35" stroke="#6b6f77" stroke-width="4.5"/>
+                <path d="M134 193 q4 -5 10 -4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+              <g class="pen"><rect x="138" y="170" width="8" height="26" rx="2" fill="#c8321f"/><path d="M138 196 L142 205 L146 196 Z" fill="#3a3d44"/></g>
+            </g>
+          </g>
+        </svg>
+        <div class="botname">BAE-Model</div>
+        <div class="say" id="say"></div>
+      </div>
+      <div class="col out" id="out" aria-live="polite">
+        <div class="lab"><span>BAE-9B output</span><span>score and rationale, in one pass</span></div>
+        <div id="d-wait" class="wait"><span>Waiting for the inputs…</span><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="d-res" hidden>
+          <div class="verdict"><div class="stamp" id="d-stamp"></div><p id="d-verdict"></p></div>
+          <ol class="rat" id="d-rat"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">BAE-9B on a BAE-Bench passage, with its real outputs from the paper's appendix. It reads the BAE-Rubric, the English source and the Chinese translation (no reference translation), then returns a 1–5 score together with a rationale that covers every rubric dimension. Click a step or a candidate to look at it.</p>
+</div></header>
+
+<section class="band tint overview" id="overview"><div class="wrap">
+  <h2>Overview</h2>
+  <figure>
+    <img src="framework.png" width="1800" height="861" alt="BAE overview: BAE-Rubric guides construction of BAE-Bench and post-training of BAE evaluators, which output a grade and a rationale">
+    <figcaption>BAE-Rubric guides the construction of BAE-Bench and the post-training (SFT, then GRPO) of BAE evaluators, which output a 1–5 grade with a rubric-grounded rationale.</figcaption>
+  </figure>
+  <div class="abs">
+    <div class="tldr">
+      <div><strong>0.802</strong><span>Spearman with human grades on BAE-Bench (BAE-4B)</span></div>
+      <div><strong>77.3%</strong><span>agreement with human preferences on T-index (BAE-9B)</span></div>
+      <div><strong>1 GPU</strong><span>full BAE-9B training (SFT + GRPO) on one RTX 4090 or L40S</span></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Abstract</h3>
+      <p>Machine translation metrics and LLM-based evaluators have made substantial progress in translation evaluation. However, existing methods such as COMET primarily focus on translation correctness and offer limited interpretability. Evaluating overall translation quality beyond semantic adequacy remains challenging. We present BeyondAdeEval (BAE), a reference-free and interpretable method for evaluating translation quality from semantic adequacy to finer-grained quality beyond semantic adequacy.</p>
+      <p>We design BAE-Rubric, a principled, human-aligned hierarchical rubric that formalizes translation quality, guides data construction, and enables our model to learn structured, rubric-grounded rationales. Building on this rubric, we introduce (i) BAE-Bench, a preference-graded translation benchmark constructed through controlled modification of high-quality translations, with 6,960 training samples and a human-annotated test set supporting pointwise scoring and pairwise ranking; and (ii) BAE-Series, a family of evaluation models from 4B to 9B parameters that produces human-aligned, multidimensional, and explainable translation evaluations.</p>
+      <p>On BAE-Bench, our models outperform all evaluated baselines, achieving relative improvements of 28% and 24% in Spearman and Pearson correlation over the strongest learned metrics. We also achieve state-of-the-art performance on T-index (Human) and demonstrate zero-shot cross-lingual generalization on MQM24.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="rubric"><div class="wrap">
+  <h2>BAE-Rubric: three core dimensions, four beyond adequacy</h2>
+  <p>The same seven dimensions define how benchmark translations are degraded, what the model discusses in its rationale, and how the overall 1–5 grade is judged.</p>
+  <div class="dims" id="dims"></div>
+  <h3>Rubric cases</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Dimension</th><th class="txt">Source</th><th class="txt">Weaker</th><th class="txt">Better</th><th class="txt">Annotators check</th></tr></thead>
+    <tbody id="rcases"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band tint" id="bench"><div class="wrap">
+  <h2>BAE-Bench</h2>
+  <div class="nums">
+    <div><strong>101</strong><span>English source passages</span></div>
+    <div><strong>505</strong><span>human-graded test translations</span></div>
+    <div><strong>6,960</strong><span>training samples</span></div>
+    <div><strong>5</strong><span>quality tiers per passage</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <p>For each source passage, five Chinese translations are built by controlled modification of a high-quality translation, one per quality tier. The test set is then graded blind: annotators see the five translations as A–E in shuffled order and rank them from 1 to 5. Every BAE-Bench result uses these human grades rather than the construction tiers.</p>
+      <p>The set supports pointwise scoring and pairwise ranking, including a diagnostic that asks evaluators to separate the human-graded 4 and 5 of each passage.</p>
+      <p><a href="https://huggingface.co/datasets/seleixi/BAE-Bench">Browse BAE-Bench on Hugging Face</a>, or load it with <code>load_dataset("seleixi/BAE-Bench")</code>.</p>
+    </div>
+    <div class="sheet">
+      <div class="sheet-top">
+        <div class="pick" id="pick"></div>
+        <div class="seg" role="group" aria-label="Order"><button id="o-blind" aria-pressed="false">Blind order</button><button id="o-human" aria-pressed="true">Human ranking</button></div>
+      </div>
+      <p class="srcq" id="s-src"></p>
+      <ol class="cands" id="s-cands"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+  <h2>Results</h2>
+  <h3 style="margin-top:0">BAE-Bench: agreement with blind human grades</h3>
+  <p class="mute">Score accuracy is the share of exact 1–5 matches; a dash means the method gives no 1–5 score. Underlined values are the best in each column.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Evaluator</th><th>Spearman ↑</th><th>Pearson ↑</th><th>MAE ↓</th><th>Score acc. (%) ↑</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+  <div class="figs">
+    <figure>
+      <h3>T-index (Human) and MQM24 En–De</h3>
+      <img src="external_benchmarks.png" width="2400" height="736" loading="lazy" alt="Pairwise accuracy on T-index (Human) and MQM24 En-De for BAE and all baselines">
+      <figcaption>Pairwise accuracy (%) against human preferences. BAE is trained only on English–Chinese pointwise data; MQM24 En–De tests transfer to a new language pair and a pairwise setting.</figcaption>
+    </figure>
+    <figure>
+      <h3>High-quality discrimination</h3>
+      <img src="pairwise_4v5.png" width="2400" height="1552" loading="lazy" alt="Pairwise accuracy on BAE-Bench tier-4-versus-5 pairs">
+      <figcaption>Pairwise accuracy (%) on the 101 pairs of human-graded 4 and 5 translations. Orange: gain from adding BAE-Rubric to the prompt.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band tint" id="examples"><div class="wrap">
+  <h2>Examples</h2>
+  <p>The passage in the demo above, scored by every evaluator. Columns are the human grades of the five translations; learned metrics keep their native scales, the others give 1–5 scores. BAE-9B gives every translation its exact human grade; among the other evaluators, only Kiwi-XXL ranks all five in the same order.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Evaluator</th><th>Grade 1</th><th>Grade 2</th><th>Grade 3</th><th>Grade 4</th><th>Grade 5</th></tr></thead>
+    <tbody id="cscores"></tbody>
+  </table></div>
+  <h3>Full rationales</h3>
+  <div id="rats"></div>
+</div></section>
+
+<section class="band" id="usage"><div class="wrap">
+  <h2>Usage</h2>
+  <p>Both evaluators are LoRA adapters in <a href="https://huggingface.co/seleixi/BAE">seleixi/BAE</a> (subfolders <code>BAE-9B/</code> and <code>BAE-4B/</code>). The model replies with JSON: an overall grade from 1 to 5 and a rationale over the seven rubric dimensions. Prompt format, batched inference, training and scoring scripts are in the <a href="https://github.com/SeleiXi/BAE">GitHub repository</a>.</p>
+  <div class="codehead"><span class="mute">Load BAE-9B</span><button class="copy" data-for="c1">Copy</button></div>
+<pre id="c1"><code>import torch
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+base = "Qwen/Qwen3.5-9B"          # use Qwen/Qwen3.5-4B with subfolder="BAE-4B"
+tokenizer = AutoTokenizer.from_pretrained(base)
+model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=torch.bfloat16, device_map="auto")
+model = PeftModel.from_pretrained(model, "seleixi/BAE", subfolder="BAE-9B").eval()
+# output: {"overall": 4.0, "nominal_label": 4, "rationale": "..."}</code></pre>
+</div></section>
+
+<section class="band tint" id="citation"><div class="wrap">
+  <h2>Citation</h2>
+  <div class="codehead"><span class="mute">BibTeX</span><button class="copy" data-for="c2">Copy</button></div>
+<pre id="c2"><code>@misc{kwok2026bae,
+  title  = {BAE: Machine Translation Evaluation Beyond Semantic Adequacy},
+  author = {Kwok, Ching Wing and Lu, Yichen and Wang, Yuxuan and Zhang, Beining and Dai, Wei and Liu, Jiaen
+            and Li, Bo and Huang, Yixu and Zhao, Bingxi and Min, Jie and Fang, Shucheng and Chen, Chen},
+  year   = {2026},
+  url    = {https://github.com/SeleiXi/BAE}
+}</code></pre>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>BAE: Machine Translation Evaluation Beyond Semantic Adequacy</span>
+  <span>Correspondence: guozhengying24@m.fudan.edu.cn</span>
+  <span>Code: MIT &nbsp;·&nbsp; Models: Apache-2.0 &nbsp;·&nbsp; BAE-Bench: CC BY-NC 4.0, research use only</span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const authors=[["Ching Wing Kwok","1*"],["Yichen Lu","2*"],["Yuxuan Wang","1"],["Beining Zhang","1"],["Wei Dai","4"],["Jiaen Liu","6"],["Bo Li","5"],["Yixu Huang","1"],["Bingxi Zhao","7"],["Jie Min","8"],["Shucheng Fang","3†"],["Chen Chen","1†"]];
+const affil=["Fudan University","Carnegie Mellon University","University of Washington","University of California San Diego","University of Illinois Urbana-Champaign","Institute of Science Tokyo","The University of Hong Kong","Independent Researcher"];
+$('authors').innerHTML=authors.map(([n,s])=>`<span>${esc(n)}<sup>${esc(s)}</sup></span>`).join(' ');
+$('affil').innerHTML=affil.map((a,i)=>`<span><sup>${i+1}</sup>${esc(a)}</span>`).join(' ');
+
+const DIMS=["S1","S2","S3","SA1","SA2","SA3","SA4"];
+const DIMNAMES=["Semantic accuracy and literal error control","Target-language grammar, fluency and readability","Functional equivalence, intent and pragmatic clarity","Native-like expression and collocation","Stylistic refinement and expressive quality","Register, genre and discourse-context fit","Tone, formality and attitude consistency"];
+const SRC="It was dawn now on Long Island and we went about opening the rest of the windows downstairs, filling the house with grey-turning, gold-turning light. The shadow of a tree fell abruptly across the dew and ghostly birds began to sing among the blue leaves. There was a slow, pleasant movement in the air, scarcely a wind, promising a cool, lovely day.";
+const CASE=[[1, 1, "在长岛的黎明时候，我们去打开剩下的楼下窗口。这房子充满了变成灰色变成金色的光。一个树荫很快落下在露水上，鬼鸟开始在蓝叶子唱。有慢慢愉快的空气移动，几乎不是风，它允许了凉爽和漂亮的一天。", ["The translation preserves some basic elements like dawn, windows, and light, but it mistranslates or mangles key images such as 'ghostly birds' as '鬼鸟' and 'promising' as '允许了'.", "The Chinese is awkward and often ungrammatical, especially '一个树荫很快落下在露水上' and '有慢慢愉快的空气移动'.", "The scene's function as a gentle, awakening description is weakened because the imagery sounds literal and confusing rather than evocative.", "Phrases like '变成灰色变成金色的光' and '蓝叶子唱' are unnatural collocations in Chinese.", "The prose lacks refinement and turns the delicate visual progression into clumsy word-for-word fragments.", "It does not fit the literary descriptive genre because the syntax and diction feel like a rough draft rather than polished narration.", "The tranquil, hopeful tone is disrupted by awkward wording such as '鬼鸟' and '允许了凉爽和漂亮的一天'."]], [2, 2, "长岛的早晨到了，我们把其他的楼下窗户打开，那从灰变成金的光进入了房子。树影突然落在了露水，幽灵一样的鸟在蓝色树叶之间开始唱歌。空气中有了慢慢舒服地移动，不太算风，像在答应一个凉爽和可爱的白天。", ["The translation conveys the broad events, but '那从灰变成金的光进入了房子' is literal and awkward, and '像在答应一个凉爽和可爱的白天' mistranslates 'promising' as if the air were answering a day.", "The Chinese is understandable but clumsy, with phrases like '慢慢舒服地移动' and '不太算风' sounding unnatural.", "The scene is only partly clear because the imagery of light, dew, and breeze is expressed in a way that feels mechanical rather than evocative.", "Collocations such as '树影突然落在了露水' and '蓝色树叶' are not idiomatic Chinese.", "The prose lacks refinement and turns the delicate visual transitions into stiff explanatory wording.", "It only weakly fits a literary descriptive passage because the diction is too literal and awkward for the genre.", "The gentle, anticipatory tone is weakened by clumsy wording like '像在答应,' which makes the attitude sound odd rather than serene."]], [3, 3, "长岛到了早晨，我们打开楼下其他的窗，让金色的光装满屋子。树的影子忽然掠过露水，鸟儿在蓝叶间唱起了歌。空气慢慢地动着，带着舒服，几乎没什么风，今天大概是凉爽舒适的一天。", ["The translation conveys the main events, but it omits the grey-to-gold transition, simplifies the ghostly birds, and renders the promise of the day as a guess with “大概是.”", "The Chinese is readable, though “让金色的光装满屋子” and “空气慢慢地动着” are somewhat plain and slightly awkward.", "The scene is understandable as a morning opening of windows and birdsong, but the subtle atmospheric progression is weakened.", "“掠过露水” is natural, while “带着舒服” is less idiomatic than “带着舒适感” or “令人舒适.”", "The prose is clear but lacks the layered visual beauty of the original.", "It fits a general narrative register, though it is more colloquial and less refined than the source.", "The tone is pleasant, but the tentative “大概是” softens the source's assured sense of a lovely day."]], [4, 4, "现在长岛已是早晨，我们把楼下其余的窗户全打开了，屋里充满了由灰变金的光线。树影骤然落在露水上，看不见的鸟儿在蓝色叶丛间开始歌唱。空气中有一股缓慢而舒服的流动，几乎算不上是风，预示着一个凉爽宜人的日子。", ["The translation accurately conveys the opening of the windows, the changing light, the tree shadow, the birds, and the promise of a cool day, though \"ghostly birds\" rendered as \"看不见的鸟儿\" (\"invisible birds\") is slightly off.", "The grammar is correct, the word order is natural, and the sentences are fluent and easy to read.", "The overall meaning is clear, and readers can understand the scene and the atmosphere; the communicative function is preserved.", "\"由灰变金的光线\" (\"light changing from gray to gold\") and \"几乎算不上是风\" (\"hardly counts as wind\") are natural and smooth, though a few phrases are slightly literal.", "The translation has a certain visual quality and rhythm, but the refinement of \"ghostly\" and the delicacy of the light are not fully conveyed.", "It fits the register of literary description, and the prose is fairly elegant and matches the novelistic scene.", "The original's quiet, pleasant, and expectant mood is basically preserved, and the formality is appropriate."]], [5, 5, "现在长岛已经是清晨，我们动手把楼下其余的窗户全打开，屋里充满似灰还金的光线。一棵树的影子忽然从朝露间出现，看不见踪影的小鸟在蓝色树叶间歌唱。空气中有股缓慢舒服的流动，几乎不成风，承诺着今天会是凉爽美丽的一天。", ["The translation accurately conveys the opening of the windows, the gray-to-gold light, the tree shadow, the birds, and the promise of a cool day, with only minor interpretive shifts such as '看不见踪影的小鸟' for 'ghostly birds'.", "The Chinese is fluent and well structured, with natural phrasing like '动手把楼下其余的窗户全打开' and '从朝露间出现'.", "The passage clearly performs the same function of transforming the house and atmosphere into a bright, gentle morning scene.", "Collocations such as '似灰还金的光线', '朝露间', and '凉爽美丽的一天' are idiomatic and evocative.", "The prose is polished and lyrical, preserving the source's soft visual transitions and airy rhythm.", "It fits the literary descriptive genre well, using elevated but accessible language appropriate to a novelistic dawn scene.", "The tone remains tranquil, pleasant, and subtly anticipatory, matching the source's attitude toward the coming day."]]];   // [human grade, BAE score, translation, rationale lines]
+const SCORES=[["COMET-QE-wmt20", -0.462, -0.492, -0.154, 0.099, -0.019], ["Kiwi-XXL", 0.474, 0.531, 0.652, 0.782, 0.787], ["xCOMET-XXL", 0.266, 0.36, 0.461, 0.553, 0.551], ["Qwen3.5-9B", 2, 3, 4, 5, 4], ["DeepSeek-V4.1-Flash", 2, 3, 3, 4, 4], ["GPT-6 Astra", 1, 3, 3, 5, 4], ["BAE-9B", 1, 2, 3, 4, 5]];
+
+// ---- demo: robot pipeline ----
+const RUB=[["S1","Accuracy","Fidelity of source meaning, information, relations, terminology","Mistranslation · Omission · Addition · Misrepresented Relations · Terminology Misuse"],
+["S2","Language Quality","Grammar, lexical choice, word order, coherence, readability","Basic Grammar Correctness · Lexical Appropriateness · Natural Word Order · Coherence & Readability"],
+["S3","Functional Equivalence","Preservation of intended meaning, communicative function, pragmatics","Clarity of Intended Meaning · Communicative Function Preservation · Pragmatic Interpretability"],
+["SA1","Native / Natural Expression","Native-like phrasing, conventional collocations, fluent rhythm","Native-like Expression · Natural Collocations · Smooth Rhythm & Flow"],
+["SA2","Stylistic Refinement","Expressive imagery and stylistic polish licensed by the source","Vivid Imagery · Stylistic Refinement"],
+["SA3","Register / Genre Fit","Compatibility with discourse register and domain/genre conventions","Fit with Discourse Register · Domain/Genre Suitability"],
+["SA4","Tone / Formality / Attitude","Preservation of emotion, politeness, formality, stance, speaker attitude","Preserved Emotional Tone · Proper Level of Formality · Attitude & Intent Accuracy"]];
+$('d-rub').innerHTML=RUB.map((r,i)=>(i===3?'<hr>':'')+`<li><b>${r[0]}</b><span><strong>${esc(r[1])}</strong>: ${esc(r[2])}<small>${esc(r[3])}</small></span></li>`).join('');
+// frames: rubric rows 0..6, source, translation, output
+const FR=[...RUB.map((_,r)=>({p:0,r,d:r?330:520})),{p:1,d:1250},{p:2,d:1250},{p:3,d:5200}];
+const FIRST=[0,7,8,9];
+let cur=3,fi=0,playing=true,timer=null;
+const curPhase=()=>FR[fi].p;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('d-src').textContent=SRC;
+$('tabs').insertAdjacentHTML('beforeend',CASE.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${c[0]}</button>`).join(''));
+const SAY=['Reading the BAE-Rubric…','Reading the English source…','Reading the Chinese translation…'];
+const show=()=>{
+  const c=CASE[cur],fr=FR[fi],p=fr.p;
+  $('d-cand').textContent=c[2];
+  $('bot').className='bot p'+p;
+  const rub=$('c-rub');rub.classList.toggle('on',p===0);rub.classList.toggle('open',p===0);rub.classList.toggle('read',p>0);
+  document.querySelectorAll('#d-rub li').forEach((li,i)=>li.classList.toggle('cur',playing&&p===0&&i===fr.r));
+  $('c-src').classList.toggle('on',p===1);$('c-cand').classList.toggle('on',p===2);
+  document.querySelectorAll('#steps button').forEach((b,i)=>{b.classList.toggle('on',i===p);b.classList.toggle('done',i<p);
+    b.style.setProperty('--prog',i===p&&p===0&&playing?((fr.r+1)/7*100)+'%':i===p?'100%':'0%');b.setAttribute('aria-current',i===p?'step':'false');});
+  document.querySelectorAll('.led').forEach((l,i)=>l.classList.toggle('on',i<=p));
+  $('screen').textContent=p===0?(playing?RUB[fr.r][0]:'RUBRIC'):p===1?'EN':p===2?'ZH':c[1]+' / 5';
+  $('say').textContent=p<3?SAY[p]:'Done: score and rationale';
+  const out=p===3;
+  $('d-wait').hidden=out;$('d-res').hidden=!out;
+  $('d-rat').innerHTML=c[3].map((t,i)=>`<li style="--i:${i}"><b>${DIMS[i]}</b><span>${esc(t)}</span></li>`).join('');
+  $('d-stamp').textContent=c[1];
+  $('d-verdict').innerHTML=`BAE score <b>${c[1]}</b> / 5 &nbsp;·&nbsp; human grade <b>${c[0]}</b>`;
+  $('out').classList.remove('show');$('d-stamp').classList.remove('on');
+  if(out){void $('out').offsetWidth;$('out').classList.add('show');$('d-stamp').classList.add('on');}
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+};
+// autoplay once through the four steps, then stop on the output
+const tick=()=>{fi++;if(fi>=FR.length-1){fi=FR.length-1;playing=false;show();return;}show();timer=setTimeout(tick,FR[fi].d);};
+const stop=()=>{clearTimeout(timer);playing=false;};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=curPhase();stop();cur=+b.dataset.i;fi=FIRST[p];show();});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();fi=FIRST[+b.dataset.p];show();});
+if(reduce){playing=false;fi=FIRST[3];show();}else{show();timer=setTimeout(tick,FR[fi].d);}
+
+// ---- rubric ----
+$('dims').innerHTML=DIMS.map((d,i)=>`<div class="dim"><b>${d}</b><span>${esc(DIMNAMES[i])}</span></div>`).join('');
+const RC=[["S1 Accuracy","He demanded an apology.","他请求道歉。","","Is the demand weakened into a request?"],["S2 Language quality","(target text only)","这部电影非常吃。","","Is a word misused?"],["S3 Functional equivalence","Do not enter.","不要进入吗？","","Is a warning turned into a question?"],["SA1 Natural expression","The plan fell apart.","计划散开了。","计划泡汤了。","Does it read as native expression?"],["SA2 Stylistic refinement","He spoke softly.","他轻轻地说话。","他轻声说道。","Is it more refined without changing the meaning?"],["SA3 Register and genre","Officials declined to comment.","官员不想评论。","官员拒绝置评。","Does the wording fit news reporting?"],["SA4 Tone and formality","We apologize for the inconvenience.","抱歉给你带来麻烦。","对造成的不便我们深表歉意。","Is the politeness level right?"]];
+$('rcases').innerHTML=RC.map(r=>`<tr><td>${esc(r[0])}</td><td class="txt">${esc(r[1])}</td><td class="txt zh">${esc(r[2])}</td><td class="txt zh">${esc(r[3]||'–')}</td><td class="txt">${esc(r[4])}</td></tr>`).join('');
+
+// ---- BAE-Bench sheet ----
+const P=[[36,"“In any case,” he said, “it was just personal.”",[["A",4,"“不管怎样，”他说，“不过是件私事。”"],["B",3,"“无论怎么说吧，”他说道，“就是些个人的私事。”"],["C",1,"“在所有情况中，”他说出，“正是私人的。”"],["D",5,"“总而言之，”他说，“这只是私事。”"],["E",2,"“在任何情形，”他提起，“仅仅是私人的事。”"]]],
+[60,"“Goodbye,” I called. “I enjoyed breakfast, Gatsby.”",[["A",5,"“再见，”我大喊，“谢谢你招待的早餐，盖茨比。”"],["B",4,"“再见，”我喊道，“我很享受这顿早餐，盖茨比。”"],["C",2,"“再见，”我说大声，“早饭使我享受，盖茨比。”"],["D",1,"“再见，盖茨比，我高叫，我享受吃早饭。”"],["E",3,"“再见，”我大声说，“盖茨比，早餐很好吃。”"]]],
+[94,"“Look in the drawer there,” he said, pointing at the desk.",[["A",4,"“去看看那边的抽屉。”他说完，指了下桌子。"],["B",2,"“看抽屉那里。”他然后向桌子指过去。"],["C",1,"“里面找抽屉在那里。”他说话同时指到桌子。"],["D",3,"“你看一下那边那个抽屉的里面。”他说道，同时用手指向了办公桌。"],["E",5,"“你看那边那个抽屉里面。”他说，指着办公桌。"]]]];
+let pc=0,ranked=true;
+$('pick').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}">Passage ${p[0]}</button>`).join(' ');
+const sheet=()=>{
+  const p=P[pc];$('s-src').textContent=p[1];
+  const items=ranked?[...p[2]].sort((a,b)=>b[1]-a[1]):p[2];
+  $('s-cands').innerHTML=items.map(([l,g,t])=>`<li><span class="let">${esc(l)}</span><span class="zh" lang="zh">${esc(t)}</span><span class="mini${ranked?'':' hide'}">${ranked?g:'?'}</span></li>`).join('');
+  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pc));
+  $('o-blind').setAttribute('aria-pressed',!ranked);$('o-human').setAttribute('aria-pressed',ranked);
+};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pc=+b.dataset.i;sheet();});
+$('o-blind').addEventListener('click',()=>{ranked=false;sheet();});
+$('o-human').addEventListener('click',()=>{ranked=true;sheet();});
+sheet();
+
+// ---- results ----
+const T=[["Regression-based"],["COMET-QE-wmt20",.565,.581,.974,null],["Kiwi-XXL",.606,.635,.905,null],["xCOMET-XXL",.464,.465,1.089,null],["MetricX-24-XXL",.628,.642,.891,null],
+["Error-based"],["GEMBA-MQM",.527,.529,1.006,null],["Rubric-MQM",.492,.470,1.044,null],["EAPrompt",.402,.368,1.137,null],["AutoMQM",.445,.448,1.141,null],
+["LLM-based"],["Qwen3.5-9B",.666,.679,1.085,22.0],["DeepSeek-V4.1-Flash",.701,.707,.816,33.5],["GPT-6 Astra",.764,.771,.836,37.4],
+["LLMs with BAE-Rubric in the prompt"],["Qwen3.5-9B + BAE-Rubric",.683,.686,.768,40.6],["DeepSeek-V4.1-Flash + BAE-Rubric",.718,.721,.679,45.7],["GPT-6 Astra + BAE-Rubric",.795,.801,.582,51.1],
+["BAE-Series"],["BAE-4B",.802,.796,.566,55.4,1],["BAE-9B",.776,.763,.620,53.3,1]];
+const rows=T.filter(r=>r.length>1);
+const best=[1,2,3,4].map(i=>{const v=rows.map(r=>r[i]).filter(x=>x!=null);return i===3?Math.min(...v):Math.max(...v);});
+const f=(v,i)=>v==null?'–':i===4?v.toFixed(1):v.toFixed(3);
+$('tbody').innerHTML=T.map(r=>r.length===1?`<tr class="grp"><td colspan="5">${esc(r[0])}</td></tr>`:`<tr class="${r[5]?'ours':''}"><td>${esc(r[0])}</td>${[1,2,3,4].map(i=>`<td class="${r[i]===best[i-1]?'best':''}">${f(r[i],i)}</td>`).join('')}</tr>`).join('');
+
+// ---- examples ----
+const fs=v=>Number.isInteger(v)?String(v):v.toFixed(3);
+$('cscores').innerHTML=SCORES.map(r=>`<tr class="${r[0].startsWith('BAE')?'ours':''}"><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${fs(v)}</td>`).join('')}</tr>`).join('');
+$('rats').innerHTML=[...CASE].reverse().map(c=>`<details><summary>Grade-${c[0]} translation · BAE score ${c[1]}</summary><p class="zh" lang="zh" style="margin-top:8px">${esc(c[2])}</p><ul>${c[3].map((t,i)=>`<li><b>${DIMS[i]}</b><span>${esc(t)}</span></li>`).join('')}</ul></details>`).join('');
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=$(b.dataset.for).innerText;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
+  setTimeout(()=>{b.textContent='Copy';},1600);
+}));
+}
+</script>
+</body>
+</html>

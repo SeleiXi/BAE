@@ -1,0 +1,1362 @@
+[
+ {
+  "id": 1,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "3",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 2,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "1",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 3,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "3",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 4,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 5,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "3",
+   "D": "1",
+   "E": "2"
+  }
+ },
+ {
+  "id": 6,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "5"
+  }
+ },
+ {
+  "id": 7,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "1",
+   "D": "3",
+   "E": "5"
+  }
+ },
+ {
+  "id": 8,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "1",
+   "C": "2",
+   "D": "3",
+   "E": "4"
+  }
+ },
+ {
+  "id": 9,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "1",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 10,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "2",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 11,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "1",
+   "D": "3",
+   "E": "5"
+  }
+ },
+ {
+  "id": 12,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "2",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 13,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "2",
+   "C": "4",
+   "D": "3",
+   "E": "5"
+  }
+ },
+ {
+  "id": 14,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "3",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 15,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "4",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 16,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "5",
+   "D": "1",
+   "E": "2"
+  }
+ },
+ {
+  "id": 17,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "1",
+   "D": "3",
+   "E": "4"
+  }
+ },
+ {
+  "id": 18,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "4",
+   "C": "5",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": 19,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "3",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 20,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "5",
+   "D": "4",
+   "E": "2"
+  }
+ },
+ {
+  "id": 21,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "1",
+   "C": "5",
+   "D": "2",
+   "E": "4"
+  }
+ },
+ {
+  "id": 22,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "2",
+   "D": "5",
+   "E": "3"
+  }
+ },
+ {
+  "id": 23,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 24,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "5",
+   "D": "1",
+   "E": "3"
+  }
+ },
+ {
+  "id": 25,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 26,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "4",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 27,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "5",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 28,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 29,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "1",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 30,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "5",
+   "D": "3",
+   "E": "1"
+  }
+ },
+ {
+  "id": 31,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "4",
+   "C": "5",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 32,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 33,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "4",
+   "E": "1"
+  }
+ },
+ {
+  "id": 34,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 35,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "5",
+   "D": "2",
+   "E": "4"
+  }
+ },
+ {
+  "id": 36,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "1",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 37,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "2",
+   "D": "3",
+   "E": "5"
+  }
+ },
+ {
+  "id": 38,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "1",
+   "C": "3",
+   "D": "2",
+   "E": "4"
+  }
+ },
+ {
+  "id": 39,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "2",
+   "D": "5",
+   "E": "3"
+  }
+ },
+ {
+  "id": 40,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "1",
+   "C": "5",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 41,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "1",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": 42,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "2",
+   "D": "4",
+   "E": "1"
+  }
+ },
+ {
+  "id": 43,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "4",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 44,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "5",
+   "C": "4",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 45,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "3",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 46,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "1",
+   "C": "4",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 47,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "3",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 48,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "2",
+   "D": "1",
+   "E": "3"
+  }
+ },
+ {
+  "id": 49,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "4",
+   "D": "3",
+   "E": "1"
+  }
+ },
+ {
+  "id": 50,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "3",
+   "D": "1",
+   "E": "2"
+  }
+ },
+ {
+  "id": 51,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "1",
+   "C": "3",
+   "D": "4",
+   "E": "5"
+  }
+ },
+ {
+  "id": 52,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "4",
+   "C": "3",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 53,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "5",
+   "C": "3",
+   "D": "4",
+   "E": "2"
+  }
+ },
+ {
+  "id": 54,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "3",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 55,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "1",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 56,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "2",
+   "D": "4",
+   "E": "1"
+  }
+ },
+ {
+  "id": 57,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "1",
+   "C": "5",
+   "D": "4",
+   "E": "2"
+  }
+ },
+ {
+  "id": 58,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "5"
+  }
+ },
+ {
+  "id": 59,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "5",
+   "C": "3",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 60,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "1",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": 61,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "5",
+   "D": "4",
+   "E": "1"
+  }
+ },
+ {
+  "id": 62,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "5",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 63,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "1",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 64,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "1",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 65,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "1",
+   "C": "4",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": 66,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "2",
+   "D": "3",
+   "E": "1"
+  }
+ },
+ {
+  "id": 67,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "4",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 68,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "5",
+   "C": "1",
+   "D": "3",
+   "E": "4"
+  }
+ },
+ {
+  "id": 69,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "1",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 70,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "4",
+   "C": "2",
+   "D": "3",
+   "E": "1"
+  }
+ },
+ {
+  "id": 71,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "1",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 72,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "4",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 73,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4",
+   "E": "5"
+  }
+ },
+ {
+  "id": 74,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "4",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 75,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "4",
+   "C": "3",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 76,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "4",
+   "D": "1",
+   "E": "2"
+  }
+ },
+ {
+  "id": 77,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "2",
+   "D": "3",
+   "E": "1"
+  }
+ },
+ {
+  "id": 78,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "3",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 79,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "5",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 80,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 81,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "3",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 82,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "4",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 83,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 84,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "1",
+   "C": "3",
+   "D": "4",
+   "E": "2"
+  }
+ },
+ {
+  "id": 85,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "2",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 86,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "1",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 87,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 88,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 89,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "2",
+   "C": "5",
+   "D": "3",
+   "E": "4"
+  }
+ },
+ {
+  "id": 90,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "5",
+   "C": "2",
+   "D": "3",
+   "E": "4"
+  }
+ },
+ {
+  "id": 91,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 92,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "5",
+   "C": "3",
+   "D": "2",
+   "E": "4"
+  }
+ },
+ {
+  "id": 93,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "2",
+   "D": "4",
+   "E": "1"
+  }
+ },
+ {
+  "id": 94,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "5"
+  }
+ },
+ {
+  "id": 95,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "4",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 96,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "1",
+   "D": "4",
+   "E": "2"
+  }
+ },
+ {
+  "id": 97,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "5",
+   "D": "3",
+   "E": "1"
+  }
+ },
+ {
+  "id": 98,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "2",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 99,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 100,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "5",
+   "D": "4",
+   "E": "1"
+  }
+ },
+ {
+  "id": 101,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "5",
+   "D": "1",
+   "E": "2"
+  }
+ },
+ {
+  "id": 102,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "2",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 103,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "2",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 104,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "3",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 105,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 106,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "2",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 107,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "5",
+   "C": "1",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": 108,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "1",
+   "C": "4",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": 109,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "5",
+   "C": "4",
+   "D": "1",
+   "E": "3"
+  }
+ },
+ {
+  "id": 110,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "5",
+   "C": "1",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 111,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 112,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "4",
+   "C": "2",
+   "D": "3",
+   "E": "5"
+  }
+ },
+ {
+  "id": 113,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "1",
+   "C": "2",
+   "D": "3",
+   "E": "4"
+  }
+ },
+ {
+  "id": 114,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "3",
+   "C": "2",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 115,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "5",
+   "D": "1",
+   "E": "3"
+  }
+ },
+ {
+  "id": 116,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "1",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 117,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "1",
+   "C": "5",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 118,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "1",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 119,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "4",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 120,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "1",
+   "C": "2",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": 121,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "3",
+   "D": "5",
+   "E": "2"
+  }
+ },
+ {
+  "id": 122,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "1",
+   "D": "5",
+   "E": "3"
+  }
+ },
+ {
+  "id": 123,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "2",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 124,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "2",
+   "D": "5",
+   "E": "1"
+  }
+ },
+ {
+  "id": 125,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "1",
+   "D": "5",
+   "E": "3"
+  }
+ },
+ {
+  "id": 126,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "2",
+   "C": "1",
+   "D": "3",
+   "E": "5"
+  }
+ },
+ {
+  "id": 127,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 128,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "2",
+   "D": "1",
+   "E": "5"
+  }
+ },
+ {
+  "id": 129,
+  "label_to_original_score": {
+   "A": "1",
+   "B": "3",
+   "C": "4",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 130,
+  "label_to_original_score": {
+   "A": "5",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "3"
+  }
+ },
+ {
+  "id": 131,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": 132,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "2",
+   "D": "1",
+   "E": "4"
+  }
+ },
+ {
+  "id": 133,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "3",
+   "C": "1",
+   "D": "2",
+   "E": "5"
+  }
+ },
+ {
+  "id": 134,
+  "label_to_original_score": {
+   "A": "2",
+   "B": "4",
+   "C": "5",
+   "D": "1",
+   "E": "3"
+  }
+ },
+ {
+  "id": 135,
+  "label_to_original_score": {
+   "A": "4",
+   "B": "1",
+   "C": "5",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": 136,
+  "label_to_original_score": {
+   "A": "3",
+   "B": "5",
+   "C": "4",
+   "D": "1",
+   "E": "2"
+  }
+ }
+]
