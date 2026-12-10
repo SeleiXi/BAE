@@ -7,7 +7,7 @@
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-BAE--Bench-yellow.svg)](https://huggingface.co/datasets/seleixi/BAE-Bench)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
     <br />
-    <a href="https://bae.seleixi.com"><strong>Offical Website »</strong></a>
+    <a href="https://bae.seleixi.com"><strong>Official Website »</strong></a>
     <br />
 </div>
 
