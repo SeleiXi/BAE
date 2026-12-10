@@ -11,9 +11,8 @@
     <br />
 </div>
 
-**BAE** is a reference-free, interpretable evaluator for machine translation. Given a source passage and a
-candidate translation, it returns a 1-5 quality score together with a rationale. The rationale covers semantic
-adequacy and the qualities beyond it: fluency, function, naturalness, style, register and tone.
+**BAE** is a reference-free, interpretable evaluator for machine translation beyond adequacy. Given a source passage and a
+candidate translation, it returns a quality score together with a rationale.
 
 <p align="center">
   <img src="assets/framework.png" alt="BAE framework" width="100%">
