@@ -5,9 +5,10 @@
 ![Paper](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-BAE-yellow.svg)](https://huggingface.co/seleixi/BAE)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-BAE--Bench-yellow.svg)](https://huggingface.co/datasets/seleixi/BAE-Bench)
-[![Project Page](https://img.shields.io/badge/Project-Page-c8321f.svg)](https://bae.seleixi.com)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-
+    <br />
+    <a href="https://bae.seleixi.com"><strong>Offical Website »</strong></a>
+    <br />
 </div>
 
 **BAE** is a reference-free, interpretable evaluator for machine translation. Given a source passage and a
