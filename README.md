@@ -73,7 +73,7 @@ translations of the same passage. The orange segment is the gain from adding BAE
 ### Scoring five translations of one passage
 
 A BAE-Bench case from the paper's appendix. The five Chinese translations of the source passage were graded blind
-by human annotators; BAE-9B gives each one the same grade.
+by human annotators; BAE-9B matches the human grade on all five translations in this example.
 
 > It was dawn now on Long Island and we went about opening the rest of the windows downstairs, filling the house with grey-turning, gold-turning light. The shadow of a tree fell abruptly across the dew and ghostly birds began to sing among the blue leaves. There was a slow, pleasant movement in the air, scarcely a wind, promising a cool, lovely day.
 
