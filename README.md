@@ -20,14 +20,10 @@ candidate translation, it returns a quality score together with a rationale.
 
 ## Highlights
 
-- **BAE-Rubric.** A hierarchical rubric with three core dimensions (S1 accuracy, S2 language quality, S3 functional
-  equivalence) and four beyond-accuracy dimensions (SA1 natural expression, SA2 stylistic refinement, SA3 register
-  and genre fit, SA4 tone and formality).
+- **BAE-Rubric.** A hierarchical rubric with 7 dimensions.
 - **BAE-Bench.** A five-tier preference-graded benchmark built through controlled modification of high-quality
   translations. Its 505-item test set is graded blind by human annotators.
-- **BAE-Series.** Evaluators (4B and 9B) trained with rubric-grounded SFT and GRPO. BAE-9B reaches 77.3%
-  agreement with human preferences on T-index.
-- **Single-GPU training.** The full training of BAE-9B (SFT + GRPO) needs only one RTX 4090 or L40S GPU.
+- **BAE-Series.** Evaluators (4B and 9B) trained with rubric-grounded SFT and GRPO.  The full training of BAE-9B (SFT + GRPO) requires only a single NVIDIA RTX 4090 or L40S GPU, without quantization.
 
 ## Results
 
