@@ -141,7 +141,7 @@ sup{color:var(--red);font-weight:600}
 .overview figure{margin:0 0 26px}
 figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:6px;background:#fff}
 figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
-.abs{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.abs{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .tldr{border-top:2px solid var(--ink);padding-top:10px}
 .tldr div{margin-bottom:16px}
 .tldr strong{display:block;font:600 40px/1 Newsreader,serif;color:var(--red);font-variant-numeric:tabular-nums}
@@ -202,7 +202,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <a class="sec" href="#rubric">Rubric</a>
   <a class="sec" href="#bench">BAE-Bench</a>
   <a class="sec" href="#results">Results</a>
-  <a class="sec" href="#examples">Examples</a>
   <a href="#citation">Citation</a>
 </div></nav>
 
@@ -296,7 +295,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </div>
     </div>
   </div>
-  <p class="caption">BAE-9B on a BAE-Bench passage, with its real outputs from the paper's appendix. It reads the BAE-Rubric, the English source and the Chinese translation (no reference translation), then returns a 1–5 score together with a rationale that covers every rubric dimension. Click a step or a candidate to look at it.</p>
+  <p class="caption">BAE-9B on a BAE-Bench passage, with its real outputs from the paper's appendix.</p>
 </div></header>
 
 <section class="band tint overview" id="overview"><div class="wrap">
@@ -306,11 +305,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <figcaption>BAE-Rubric guides the construction of BAE-Bench and the post-training (SFT, then GRPO) of BAE evaluators, which output a 1–5 grade with a rubric-grounded rationale.</figcaption>
   </figure>
   <div class="abs">
-    <div class="tldr">
-      <div><strong>0.802</strong><span>Spearman with human grades on BAE-Bench (BAE-4B)</span></div>
-      <div><strong>77.3%</strong><span>agreement with human preferences on T-index (BAE-9B)</span></div>
-      <div><strong>1 GPU</strong><span>full BAE-9B training (SFT + GRPO) on one RTX 4090 or L40S</span></div>
-    </div>
     <div>
       <h3 style="margin-top:0">Abstract</h3>
       <p>Machine translation metrics and LLM-based evaluators have made substantial progress in translation evaluation. However, existing methods such as COMET primarily focus on translation correctness and offer limited interpretability. Evaluating overall translation quality beyond semantic adequacy remains challenging. We present BeyondAdeEval (BAE), a reference-free and interpretable method for evaluating translation quality from semantic adequacy to finer-grained quality beyond semantic adequacy.</p>
@@ -333,12 +327,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band tint" id="bench"><div class="wrap">
   <h2>BAE-Bench</h2>
-  <div class="nums">
-    <div><strong>101</strong><span>English source passages</span></div>
-    <div><strong>505</strong><span>human-graded test translations</span></div>
-    <div><strong>6,960</strong><span>training samples</span></div>
-    <div><strong>5</strong><span>quality tiers per passage</span></div>
-  </div>
   <div class="two">
     <div>
       <p>For each source passage, five Chinese translations are built by controlled modification of a high-quality translation, one per quality tier. The test set is then graded blind: annotators see the five translations as A–E in shuffled order and rank them from 1 to 5. Every BAE-Bench result uses these human grades rather than the construction tiers.</p>
@@ -378,32 +366,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
 </div></section>
 
-<section class="band tint" id="examples"><div class="wrap">
-  <h2>Examples</h2>
-  <p>The passage in the demo above, scored by every evaluator. Columns are the human grades of the five translations; learned metrics keep their native scales, the others give 1–5 scores. BAE-9B gives every translation its exact human grade; among the other evaluators, only Kiwi-XXL ranks all five in the same order.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Evaluator</th><th>Grade 1</th><th>Grade 2</th><th>Grade 3</th><th>Grade 4</th><th>Grade 5</th></tr></thead>
-    <tbody id="cscores"></tbody>
-  </table></div>
-  <h3>Full rationales</h3>
-  <div id="rats"></div>
-</div></section>
-
-<section class="band" id="usage"><div class="wrap">
-  <h2>Usage</h2>
-  <p>Both evaluators are LoRA adapters in <a href="https://huggingface.co/seleixi/BAE">seleixi/BAE</a> (subfolders <code>BAE-9B/</code> and <code>BAE-4B/</code>). The model replies with JSON: an overall grade from 1 to 5 and a rationale over the seven rubric dimensions. Prompt format, batched inference, training and scoring scripts are in the <a href="https://github.com/SeleiXi/BAE">GitHub repository</a>.</p>
-  <div class="codehead"><span class="mute">Load BAE-9B</span><button class="copy" data-for="c1">Copy</button></div>
-<pre id="c1"><code>import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-base = "Qwen/Qwen3.5-9B"          # use Qwen/Qwen3.5-4B with subfolder="BAE-4B"
-tokenizer = AutoTokenizer.from_pretrained(base)
-model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=torch.bfloat16, device_map="auto")
-model = PeftModel.from_pretrained(model, "seleixi/BAE", subfolder="BAE-9B").eval()
-# output: {"overall": 4.0, "nominal_label": 4, "rationale": "..."}</code></pre>
-</div></section>
-
 <section class="band tint" id="citation"><div class="wrap">
   <h2>Citation</h2>
   <div class="codehead"><span class="mute">BibTeX</span><button class="copy" data-for="c2">Copy</button></div>
@@ -424,11 +386,6 @@ model = PeftModel.from_pretrained(model, "seleixi/BAE", subfolder="BAE-9B").eval
   <p>We thank <a href="https://scholar.google.com/citations?user=FEDNbgkAAAAJ">Jiatong Shi</a> for his guidance and helpful suggestions.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">
-  <span>BAE: Machine Translation Evaluation Beyond Semantic Adequacy</span>
-  <span>Correspondence: guozhengying24@m.fudan.edu.cn</span>
-  <span>Code: MIT &nbsp;·&nbsp; Models: Apache-2.0 &nbsp;·&nbsp; BAE-Bench: CC BY-NC 4.0, research use only</span>
-</div></footer>
 
 <script>
 {
@@ -527,8 +484,6 @@ $('tbody').innerHTML=T.map(r=>r.length===1?`<tr class="grp"><td colspan="5">${es
 
 // ---- examples ----
 const fs=v=>Number.isInteger(v)?String(v):v.toFixed(3);
-$('cscores').innerHTML=SCORES.map(r=>`<tr class="${r[0].startsWith('BAE')?'ours':''}"><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${fs(v)}</td>`).join('')}</tr>`).join('');
-$('rats').innerHTML=[...CASE].reverse().map(c=>`<details><summary>Grade-${c[0]} translation · BAE score ${c[1]}</summary><p class="zh" lang="zh" style="margin-top:8px">${esc(c[2])}</p><ul>${c[3].map((t,i)=>`<li><b>${DIMS[i]}</b><span>${esc(t)}</span></li>`).join('')}</ul></details>`).join('');
 
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
   const t=$(b.dataset.for).innerText;
