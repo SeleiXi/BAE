@@ -225,7 +225,7 @@ each letter back to its construction tier. All BAE-Bench results use the human g
 
 ## Acknowledgements
 
-We thank Jiatong Shi for his guidance and helpful suggestions.
+We thank [Jiatong Shi](https://scholar.google.com/citations?user=FEDNbgkAAAAJ) for his guidance and helpful suggestions.
 
 ## Citation
 
