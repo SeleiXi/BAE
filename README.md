@@ -2,7 +2,7 @@
 
 # BAE: Machine Translation Evaluation Beyond Semantic Adequacy
 
-![Paper](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg)
+[![Paper](https://img.shields.io/badge/arXiv-2612.15964-b31b1b.svg)](https://arxiv.org/abs/2612.15964)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-BAE-yellow.svg)](https://huggingface.co/seleixi/BAE)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-BAE--Bench-yellow.svg)](https://huggingface.co/datasets/seleixi/BAE-Bench)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)

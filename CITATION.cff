@@ -29,4 +29,8 @@ authors:
 date-released: 2026-12-10
 url: "https://github.com/SeleiXi/BAE"
 repository-code: "https://github.com/SeleiXi/BAE"
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2612.15964"
+    description: "arXiv paper"
 license: MIT
