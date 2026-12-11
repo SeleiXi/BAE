@@ -259,11 +259,14 @@ please obtain them from their original releases.
 
 ```bibtex
 @misc{kwok2026bae,
-  title  = {BAE: Machine Translation Evaluation Beyond Semantic Adequacy},
-  author = {Kwok, Ching Wing and Lu, Yichen and Wang, Yuxuan and Zhang, Beining and Dai, Wei and Liu, Jiaen and
-            Li, Bo and Huang, Yixu and Zhao, Bingxi and Min, Jie and Fang, Shucheng and Chen, Chen},
-  year   = {2026},
-  url    = {https://github.com/SeleiXi/BAE}
+  title         = {BAE: Machine Translation Evaluation Beyond Semantic Adequacy},
+  author        = {Kwok, Ching Wing and Lu, Yichen and Wang, Yuxuan and Zhang, Beining and Dai, Wei and Liu, Jiaen and
+                   Li, Bo and Huang, Yixu and Zhao, Bingxi and Min, Jie and Fang, Shucheng and Chen, Chen},
+  year          = {2026},
+  eprint        = {2612.15964},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.15964}
 }
 ```
 -->
