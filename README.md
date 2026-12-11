@@ -85,19 +85,6 @@ by human annotators; BAE-9B matches the human grade on all five translations in 
 | 4 | 现在长岛已是早晨，我们把楼下其余的窗户全打开了，屋里充满了由灰变金的光线。树影骤然落在露水上，看不见的鸟儿在蓝色叶丛间开始歌唱。空气中有一股缓慢而舒服的流动，几乎算不上是风，预示着一个凉爽宜人的日子。 | 4 |
 | 5 | 现在长岛已经是清晨，我们动手把楼下其余的窗户全打开，屋里充满似灰还金的光线。一棵树的影子忽然从朝露间出现，看不见踪影的小鸟在蓝色树叶间歌唱。空气中有股缓慢舒服的流动，几乎不成风，承诺着今天会是凉爽美丽的一天。 | 5 |
 
-Scores from other evaluators on the same translations (columns are the human grades; learned metrics keep
-their native scales, the others give 1-5 scores):
-
-| Evaluator | 1 | 2 | 3 | 4 | 5 |
-|---|---:|---:|---:|---:|---:|
-| COMET-QE-wmt20 | -0.462 | -0.492 | -0.154 | 0.099 | -0.019 |
-| Kiwi-XXL | 0.474 | 0.531 | 0.652 | 0.782 | 0.787 |
-| xCOMET-XXL | 0.266 | 0.360 | 0.461 | 0.553 | 0.551 |
-| Qwen3.5-9B | 2 | 3 | 4 | 5 | 4 |
-| DeepSeek-V4.1-Flash | 2 | 3 | 3 | 4 | 4 |
-| GPT-6 Astra | 1 | 3 | 3 | 5 | 4 |
-| **BAE-9B** | 1 | 2 | 3 | 4 | 5 |
-
 <details><summary>BAE-9B rationale for the grade-5 translation (BAE score 5)</summary>
 
 - **S1** The translation accurately conveys the opening of the windows, the gray-to-gold light, the tree shadow, the birds, and the promise of a cool day, with only minor interpretive shifts such as '看不见踪影的小鸟' for 'ghostly birds'.
@@ -224,28 +211,10 @@ python evaluation/unsloth_eval.py --run_name demo --model_name_or_path $BASE_MOD
 The test set is also on the Hugging Face Hub as [`seleixi/BAE-Bench`](https://huggingface.co/datasets/seleixi/BAE-Bench),
 with the human grade joined to each item (`load_dataset("seleixi/BAE-Bench")`).
 
-`data/bae_bench/test.jsonl` holds the 505 prompts; each `id` is `bae_<passage>_<construction tier>`.
+`data/bae_bench/test.jsonl` holds all candidate translations; each `id` is `bae_<passage>_<construction tier>`.
 `data/bae_bench/human_gold.json` holds the blind human grades: for each of the 101 source passages, annotators saw
 the five translations as A-E in shuffled order and ranked them from 1 to 5. `data/bae_bench/shuffle_map.json` maps
 each letter back to its construction tier. All BAE-Bench results use the human grades, not the construction tiers.
-
-T-index (Human) and MQM24 En-De are third-party benchmarks, so their data and scoring scripts are not included here;
-please obtain them from their original releases.
-
-## Repository layout
-
-| Path | Content |
-|---|---|
-| `training/unsloth_sft_train.py` | SFT of a LoRA adapter with assistant-only, score-token-weighted loss |
-| `training/grpo_unsloth_train.py` | GRPO from the SFT adapter with the ordinal reward |
-| `training/grpo_literary_reward.py`, `training/train_evaluator_sft.py` | GRPO reward and SFT batch collator |
-| `requirements.txt` | library versions used for the paper (Python 3.11) |
-| `docs/` | project page, served at https://bae.seleixi.com |
-| `evaluation/unsloth_eval.py` | batched greedy inference for a base model plus adapter |
-| `scripts/` | `train.sh` (SFT then GRPO) and `eval.sh` (BAE-Bench evaluations) |
-| `evaluation/score_*.py` | scorers for BAE-Bench and the tier-4-vs-5 diagnostic |
-| `data/bae_bench/` | BAE-Bench test set and blind human grades |
-| `data/bae_bench/pairwise/` | tier-4-vs-5 diagnostic: 101 pairs of the human-graded 4 and 5 candidates of each passage |
 
 ## License
 
@@ -254,7 +223,10 @@ please obtain them from their original releases.
 - **BAE-Bench data** (`data/bae_bench/`, [seleixi/BAE-Bench](https://huggingface.co/datasets/seleixi/BAE-Bench)):
   [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for research use only.
 
-<!--
+## Acknowledgements
+
+We thank Jiatong Shi for his guidance and helpful suggestions.
+
 ## Citation
 
 ```bibtex
@@ -269,4 +241,4 @@ please obtain them from their original releases.
   url           = {https://arxiv.org/abs/2612.15964}
 }
 ```
--->
+
